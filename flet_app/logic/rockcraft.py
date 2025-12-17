@@ -80,7 +80,7 @@ class RockcraftGenerator:
                         return_code, command, "Command failed. See logs for details."
                     )
 
-            except subprocess.TimeoutExpired as e:
+            except subprocess.TimeoutExpired:
                 if process and process.poll() is None:
                     process.kill()
                     process.wait()
@@ -133,7 +133,7 @@ class RockcraftGenerator:
         if status_callback:
             status_callback("Packing Rock... this may take 5-30 minutes depending on project size...")
         # Pack can take a long time for large projects, allow up to 1 hour
-        self._run_command(["rockcraft", "pack"], print, timeout=3600)
+        self._run_command(["rockcraft", "pack", "--destructive-mode"], print, timeout=3600)
 
         rock_files = glob.glob(os.path.join(self.project_path, "*.rock"))
         if not rock_files:

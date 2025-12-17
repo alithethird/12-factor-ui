@@ -123,7 +123,7 @@ class CharmcraftGenerator:
             status_callback("Packing Charm...")
         # Pack runs inside the actual charm project directory
         self._run_command(
-            ["charmcraft", "pack"],
+            ["charmcraft", "pack", "--destructive-mode"],
             cwd=self.charm_project_path,
             status_callback=print,
         )
